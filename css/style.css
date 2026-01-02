@@ -9,13 +9,17 @@ html {
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Amiri', 'Noto Kufi Arabic', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #667eea 0%, #5b36ff 100%);
     min-height: 100vh;
     color: #2c3e50;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+body {
+    direction: rtl;
+    text-emphasis: right;
 }
 
 /* ========== شريط التنقل المتقدم ========== */
@@ -56,12 +60,17 @@ body {
     transform: scale(1.05);
 }
 
-.logo-img {
-    width: 200px;
-    height: 200px;
+.logo-img { 
+    width: 60px;       /* المساحة التي يحسبها الشريط */
+    height: 60px;
     object-fit: contain;
+
+    transform: scale(2.8);   /* حجم اللوقو الحقيقي */
+    transform-origin: center;
+
     filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.2));
 }
+
 
 .logo-text {
     display: flex;
@@ -108,7 +117,7 @@ body {
     right: 0;
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, #667eea, #764ba2);
+    background: linear-gradient(90deg, #667eea, #4040f7);
     transition: width 0.3s ease;
 }
 
@@ -277,7 +286,10 @@ body {
     font-size: 3.5rem;
     margin-bottom: 20px;
     display: inline-block;
-    animation: slideInRight 0.6s ease-out;
+    animation: floatIcon 2.6s ease-in-out infinite;
+}
+.info-card .icon.target {
+    animation: targetPulse 1.8s ease-in-out infinite;
 }
 
 .info-card h3 {
@@ -326,7 +338,7 @@ body {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #667eea, #764ba2);
+    background: linear-gradient(135deg, #667eea, #5836f0);
     color: white;
     box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
 }
@@ -1706,3 +1718,90 @@ body {
 .btn:active {
     animation: pulse 0.3s ease;
 }
+/* ====== حركة أيقونات البطاقات ====== */
+
+@keyframes floatIcon {
+    0%   { transform: translateY(0) scale(1); }
+    50%  { transform: translateY(-8px) scale(1.08); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes targetPulse {
+    0%   { transform: scale(1) rotate(0deg); }
+    50%  { transform: scale(1.18) rotate(-4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+/* ---- صفحة التحميل ---- */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #667eea, #5b3cff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;                  /* لfade-out */
+    transition: opacity 0.8s ease;  /* تأثير التلاشي */
+}
+
+.loader-content {
+    text-align: center;
+    color: white;
+}
+
+.loader-logo {
+    width: 140px;
+    margin-bottom: 25px;
+    animation: floatIcon 2s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.progress-bar {
+    width: 260px;
+    height: 10px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px auto;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: white;
+    animation: loading 3s ease forwards;
+    border-radius: 10px;
+}
+
+@keyframes loading {
+    to { width: 100%; }
+}
+#loader {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #667eea, #5b3cff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.8s ease;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: white;
+    animation: loading 3s linear forwards; /* linear أفضل */
+    border-radius: 10px;
+}
+
+@keyframes loading {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
