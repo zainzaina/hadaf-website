@@ -139,9 +139,11 @@ function updateNavigation() {
 
 function toggleHamburger() {
     const navLinks = document.querySelector('.nav-links');
-    if (navLinks) {
-        navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-    }
+    const hamburger = document.querySelector('.hamburger');
+    if (!navLinks) return;
+
+    navLinks.classList.toggle('active');
+    if (hamburger) hamburger.classList.toggle('active');
 }
 
 // دالة debounce لتحسين الأداء
@@ -210,6 +212,38 @@ function logEvent(eventName, eventData = {}) {
 document.addEventListener('DOMContentLoaded', () => {
     updateNavigation();
     logPageView(window.location.pathname);
+
+    const navLinks = document.querySelector('.nav-links');
+    const hamburger = document.querySelector('.hamburger');
+
+    if (navLinks) {
+        navLinks.addEventListener('click', (e) => {
+            if (e.target && e.target.matches('a')) {
+                navLinks.classList.remove('active');
+                if (hamburger) hamburger.classList.remove('active');
+            }
+        });
+    }
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+        const targets = Array.from(document.querySelectorAll(
+            '.page-content, .info-card, .item-card, .story-card, .result-card, .contact-form, .question-container, #specializationDetails, .spec-card'
+        ));
+
+        targets.forEach(el => el.classList.add('reveal'));
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { root: null, threshold: 0.14, rootMargin: '0px 0px -10% 0px' });
+
+        targets.forEach(el => io.observe(el));
+    }
 });
 
 // تحديث الملاحة عند تغيير الروابط
